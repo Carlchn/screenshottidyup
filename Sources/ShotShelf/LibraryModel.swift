@@ -645,10 +645,15 @@ final class LibraryModel {
             } else {
                 selectedIDs.insert(shotID)
             }
+        } else if selectedIDs == [shotID] {
+            // Clicking the only selected tile again cancels the selection.
+            selectedIDs.removeAll()
         } else {
             selectedIDs = [shotID]
         }
-        if !selectedIDs.isEmpty, !inspectorPresented {
+        if selectedIDs.isEmpty {
+            inspectorPresented = false
+        } else if !inspectorPresented {
             inspectorPresented = true
         }
     }
@@ -663,6 +668,7 @@ final class LibraryModel {
 
     func clearSelection() {
         selectedIDs = []
+        inspectorPresented = false
     }
 
     func pruneSelection(closeWhenEmpty: Bool) {

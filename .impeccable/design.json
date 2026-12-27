@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T14:57:14+08:00",
+  "generatedAt": "2026-12-27T17:07:19+08:00",
   "title": "Design System: 截图册 · ShotShelf — Silver Optical Desk",
   "extensions": {
     "colorMeta": {
@@ -828,7 +828,7 @@
       "name": "Neutral Thumbnail Print",
       "kind": "card",
       "refersTo": "thumbnail-tile",
-      "description": "Light-mode HTML/CSS approximation, not native truth. An uncropped screenshot on a neutral translucent 4:3 slide with a hairline, white sheen, teal selection ring and neutral shadow. The category appears only in the caption dot. The tile is a focusable non-Button surface so SwiftUI's .draggable can start; dragging it to another app exports a read-only system copy and the original stays untouched.",
+      "description": "Light-mode HTML/CSS approximation, not native truth. An uncropped screenshot on a neutral translucent 4:3 slide with a hairline, white sheen, teal selection ring and neutral shadow. The category appears only in the caption dot. A plain click selects; clicking the sole selected tile again cancels selection and closes the inspector, while ⌘/⇧ toggles membership. The 2 pt keyboard focus ring appears only on an unselected focused tile and is never stacked on the 2.4 pt selection ring; pointer clicks clear the tile's focus. The tile is a focusable non-Button surface so SwiftUI's .draggable can start; dragging it to another app exports a read-only system copy and the original stays untouched.",
       "html": "<figure class=\"ds-tile\"><div class=\"ds-tile-well\"><div class=\"ds-tile-preview\"></div></div><figcaption><strong>截屏2026-11-02.png</strong><span><i class=\"ds-dot\"></i>聊天沟通 <em>12月27日 12:56</em></span></figcaption></figure>",
       "css": ".ds-tile{width:190px;margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif}.ds-tile-well{box-sizing:border-box;aspect-ratio:4/3;padding:5px;border:1px solid rgba(22,26,26,.10);border-radius:17px;background:rgba(255,255,255,.56);background-image:linear-gradient(135deg,rgba(255,255,255,.42),transparent);box-shadow:0 8px 14px rgba(26,28,28,.22)}.ds-tile:hover .ds-tile-well{box-shadow:0 14px 24px rgba(26,28,28,.28);transform:translateY(-2px) scale(1.018)}.ds-tile-preview{width:100%;height:100%;border-radius:12px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 1px rgba(22,26,26,.06)}.ds-tile figcaption{padding-top:9px}.ds-tile strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#171B1B;font-size:12.5px;font-weight:500;line-height:1.3}.ds-tile span{display:flex;align-items:center;gap:6px;margin-top:4px;color:#465150;font-size:11.5px;line-height:1.3}.ds-dot{display:inline-block;width:6.5px;height:6.5px;border-radius:50%;background:#3C8B79}.ds-tile em{margin-left:auto;font-style:normal;color:#5A6664;white-space:nowrap}"
     },
@@ -898,12 +898,14 @@
       "Do reserve eucalyptus teal for focus, selection, active state, primary action, and drop confirmation.",
       "Do keep screenshots on a crisp content layer, aspect-fit and uncropped, with filenames and metadata outside the well.",
       "Do use native .glassEffect, .glass, .glassProminent, and GlassEffectContainer on macOS 26; preserve the material/opaque fallback for older systems and Reduce Transparency.",
-      "Do keep text contrast at 4.5:1 or better in both appearances, use 2 pt keyboard focus rings, and respect Reduce Motion.",
+      "Do keep text contrast at 4.5:1 or better in both appearances, use 2 pt keyboard focus rings, and respect Reduce Motion. On thumbnails, show the focus ring only when the tile is focused and unselected.",
       "Do keep every organisation action available without drag — context menu, inspector popover, and keyboard-accessible buttons.",
       "Do keep the local-first promise visible in the rail and inspector.",
       "Do treat dragging a tile to Finder or another app as the supported read-only export: the receiver gets a system copy through FileRepresentation with shouldAllowToOpenInPlace: false and allowAccessingOriginalFile: false, while the original stays where it is.",
-      "Do keep the thumbnail's drag source a focusable non-Button surface; preserve single-click select, double-click open, ⌘/⇧ extend selection, Return/Space keyboard activation, and VoiceOver .isButton plus its default and named actions.",
+      "Do keep the thumbnail's drag source a focusable non-Button surface; preserve single-click select/cancel, double-click open, ⌘/⇧ toggle selection, Return/Space keyboard activation, and VoiceOver .isButton plus its default and named actions.",
       "Do keep .draggable on the tile surface and .dragContainer(for:) / .dragContainerSelection on the ScrollView for macOS 26+, with .draggable(ShotDragItem) as the older-system fallback.",
+      "Do make a plain click on the sole selected thumbnail cancel selection and close the inspector; any path that clears the selection closes the inspector, and ⌘/⇧ toggles membership.",
+      "Do give selected tiles their 2.4 pt teal selection ring and reserve the 2 pt keyboard focus ring for unselected focused tiles; pointer clicks clear the tile's focus, Tab focus shows the ring, and the two rings never stack.",
       "Do leave the native macOS traffic lights in the system titlebar and reserve the clear 42 pt top band (Layout.nativeTitlebarClearance) so the sidebar and content panes never underlap them.",
       "Do treat the window controls' active, hover, and unfocused appearance as macOS behavior; on macOS 26+ they get the system Liquid Glass look and on older systems that OS's native look, with ShotShelf drawing nothing."
     ],
@@ -916,6 +918,8 @@
       "Don't crop screenshots, use emoji as icons, add hard offset shadows or gradient text, add left accent stripes, or introduce coloured glows beyond the documented eucalyptus state glow and the subtle category-dot halo.",
       "Don't make drag the only route to organise, or let search scope become ambiguous — the header names the searched album.",
       "Don't wrap the thumbnail drag source in a SwiftUI Button; since macOS 15, .draggable attached to a Button silently fails to start the drag.",
+      "Don't stack the 2 pt keyboard focus ring over the 2.4 pt selection ring, or let a pointer click leave a focus ring behind on the tile.",
+      "Don't leave the inspector open with stale content after selection is cleared; the no-selection inspector is only reachable by opening the inspector manually.",
       "Don't hide or replace the native titlebar traffic lights, overlay ShotShelf-drawn window controls on the sidebar, or add window-control colour, glyph, tint, or shadow tokens; those controls are system-owned.",
       "Don't let a glass pane underlap the native titlebar band, or reuse macOS window-control colours as ShotShelf accents, status, category marks, or decoration.",
       "Don't move, rename, edit, or upload an original screenshot, and don't expose it as a writable file; the only copy is the system copy handed to a receiving app by an external drag."

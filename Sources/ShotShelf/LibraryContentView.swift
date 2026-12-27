@@ -237,10 +237,14 @@ private struct ShotTile: View {
         }
     }
 
-    private func handleTileClick() {
+    private func handleTileClick(clearFocus: Bool = true) {
         let flags = NSEvent.modifierFlags
         let extends = flags.contains(.command) || flags.contains(.shift)
         model.select(shotID: shot.id, extending: extends)
+        if clearFocus {
+            // A pointer click should not leave a keyboard focus ring behind.
+            focused = false
+        }
     }
 
     private var thumbnailWell: some View {
@@ -337,7 +341,10 @@ private struct ShotTile: View {
             handleTileClick()
         }
         .overlay {
-            if focused {
+            // Selection already draws the tile's strong teal ring. Showing the
+            // keyboard focus ring on top of it produced two concentric green
+            // outlines after a click, which looked like a ghosted selection.
+            if focused, !isSelected {
                 RoundedRectangle(cornerRadius: Layout.tileRadius + 4, style: .continuous)
                     .stroke(Theme.focusRing, lineWidth: 2)
                     .padding(-3)
@@ -346,7 +353,7 @@ private struct ShotTile: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(shot.fileName)，\(captionTitle)，\(UIFormat.shortDate(shot.modifiedAt))")
         .accessibilityValue(isSelected ? "已选中" : "")
-        .accessibilityHint("单击选择并查看详情，双击打开截图；可拖到左侧相册整理，或拖到其他应用")
+        .accessibilityHint("单击选择，再次单击取消选择并查看详情，双击打开截图；可拖到左侧相册整理，或拖到其他应用")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : [.isButton])
         .accessibilityAction {
             handleTileClick()
@@ -362,7 +369,7 @@ private struct ShotTile: View {
             return .handled
         }
         .onKeyPress(.space) {
-            handleTileClick()
+            handleTileClick(clearFocus: false)
             return .handled
         }
     }
