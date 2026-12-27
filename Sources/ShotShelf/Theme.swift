@@ -101,6 +101,7 @@ enum Theme {
     static let glassRimSoft = Color.adaptive(light: 0xFFFFFF, dark: 0xFFFFFF, lightAlpha: 0.32, darkAlpha: 0.12)
     static let panelShadow = Color.adaptive(light: 0x1A1C1C, dark: 0x000000, lightAlpha: 0.16, darkAlpha: 0.48)
     static let cardShadow = Color.adaptive(light: 0x1A1C1C, dark: 0x000000, lightAlpha: 0.22, darkAlpha: 0.56)
+    static let hoverShadow = Color.adaptive(light: 0x1A1C1C, dark: 0x000000, lightAlpha: 0.28, darkAlpha: 0.66)
 
     // MARK: Neutral silver field — no hue in the backdrop
     static let stageTop = Color.adaptive(light: 0xF4F4F3, dark: 0x17191B)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T17:34:15+08:00",
+  "generatedAt": "2026-12-27T17:41:48+08:00",
   "title": "Design System: 截图册 · ShotShelf — Silver Optical Desk",
   "extensions": {
     "colorMeta": {
@@ -690,7 +690,12 @@
       {
         "name": "print-rest",
         "value": "0 8px 14px rgba(26,28,28,0.22)",
-        "purpose": "Neutral thumbnail prints in every state; hover does not change the shadow and there is no scale or lift."
+        "purpose": "Neutral thumbnail prints at rest."
+      },
+      {
+        "name": "print-hover",
+        "value": "0 14px 24px rgba(26,28,28,0.28)",
+        "purpose": "Thumbnail prints on hover with a 1.8% scale unless Reduce Motion is on."
       },
       {
         "name": "native-overlays",
@@ -707,7 +712,17 @@
       {
         "name": "state-fast",
         "value": "220ms snappy",
-        "purpose": "Sidebar selection and drop-target bloom, and numeric count transitions. Thumbnail selection badge/ring switch without the old animation."
+        "purpose": "Sidebar selection and drop-target bloom, numeric count transitions and check marks."
+      },
+      {
+        "name": "print-hover",
+        "value": "240ms snappy",
+        "purpose": "Thumbnail lift and shadow response."
+      },
+      {
+        "name": "inspector-toggle",
+        "value": "320ms smooth, trailing scale 0.96 + fade + 18 pt offset",
+        "purpose": "The inspector glides in; removed for Reduce Motion."
       },
       {
         "name": "toast",
@@ -813,9 +828,9 @@
       "name": "Neutral Thumbnail Print",
       "kind": "card",
       "refersTo": "thumbnail-tile",
-      "description": "Light-mode HTML/CSS approximation, not native truth. An uncropped screenshot on a neutral translucent 4:3 slide with a hairline, white sheen, teal selection ring and neutral shadow. The category appears only in the caption dot. The shadow is static (0 8px 14px rgba(26,28,28,.22)); hover only strengthens the outline from hairline to hairline-strong, with no lift, scale, or shadow change, and the selection ring/badge switch immediately. Grid tiles and the inspector preview decode 512 px thumbnails through one in-memory cache, coalescing repeated in-flight requests; no thumbnail files are written. A plain click selects; clicking the sole selected tile again cancels selection and closes the inspector, while ⌘/⇧ toggles membership. The 2 pt keyboard focus ring appears only on an unselected focused tile and is never stacked on the 2.4 pt selection ring; pointer clicks clear the tile's focus. The tile is a focusable non-Button surface so SwiftUI's .draggable can start; dragging it to another app exports a read-only system copy and the original stays untouched.",
+      "description": "Light-mode HTML/CSS approximation, not native truth. An uncropped screenshot on a neutral translucent 4:3 slide with a hairline, white sheen, teal selection ring and neutral shadow. The category appears only in the caption dot. Hover lifts the print by 1.8% (scaling disabled under Reduce Motion), raises the shadow from 0 8px 14px rgba(26,28,28,.22) to 0 14px 24px rgba(26,28,28,.28), and strengthens the outline; hover and selection changes animate over 240 ms snappy, including the selection badge's scale/fade. Grid tiles and the inspector preview decode 512 px thumbnails through one in-memory cache, coalescing repeated in-flight requests; no thumbnail files are written. A plain click selects; clicking the sole selected tile again cancels selection and closes the inspector, while ⌘/⇧ toggles membership. The 2 pt keyboard focus ring appears only on an unselected focused tile and is never stacked on the 2.4 pt selection ring; pointer clicks clear the tile's focus. The tile is a focusable non-Button surface so SwiftUI's .draggable can start; dragging it to another app exports a read-only system copy and the original stays untouched.",
       "html": "<figure class=\"ds-tile\"><div class=\"ds-tile-well\"><div class=\"ds-tile-preview\"></div></div><figcaption><strong>截屏2026-11-02.png</strong><span><i class=\"ds-dot\"></i>聊天沟通 <em>12月27日 12:56</em></span></figcaption></figure>",
-      "css": ".ds-tile{width:190px;margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif}.ds-tile-well{box-sizing:border-box;aspect-ratio:4/3;padding:5px;border:1px solid rgba(22,26,26,.10);border-radius:17px;background:rgba(255,255,255,.56);background-image:linear-gradient(135deg,rgba(255,255,255,.42),transparent);box-shadow:0 8px 14px rgba(26,28,28,.22)}.ds-tile:hover .ds-tile-well{border-color:rgba(22,26,26,.20)}.ds-tile-preview{width:100%;height:100%;border-radius:12px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 1px rgba(22,26,26,.06)}.ds-tile figcaption{padding-top:9px}.ds-tile strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#171B1B;font-size:12.5px;font-weight:500;line-height:1.3}.ds-tile span{display:flex;align-items:center;gap:6px;margin-top:4px;color:#465150;font-size:11.5px;line-height:1.3}.ds-dot{display:inline-block;width:6.5px;height:6.5px;border-radius:50%;background:#3C8B79}.ds-tile em{margin-left:auto;font-style:normal;color:#5A6664;white-space:nowrap}"
+      "css": ".ds-tile{width:190px;margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif}.ds-tile-well{box-sizing:border-box;aspect-ratio:4/3;padding:5px;border:1px solid rgba(22,26,26,.10);border-radius:17px;background:rgba(255,255,255,.56);background-image:linear-gradient(135deg,rgba(255,255,255,.42),transparent);box-shadow:0 8px 14px rgba(26,28,28,.22)}.ds-tile:hover .ds-tile-well{border-color:rgba(22,26,26,.20);box-shadow:0 14px 24px rgba(26,28,28,.28);transform:translateY(-2px) scale(1.018)}.ds-tile-preview{width:100%;height:100%;border-radius:12px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 1px rgba(22,26,26,.06)}.ds-tile figcaption{padding-top:9px}.ds-tile strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#171B1B;font-size:12.5px;font-weight:500;line-height:1.3}.ds-tile span{display:flex;align-items:center;gap:6px;margin-top:4px;color:#465150;font-size:11.5px;line-height:1.3}.ds-dot{display:inline-block;width:6.5px;height:6.5px;border-radius:50%;background:#3C8B79}.ds-tile em{margin-left:auto;font-style:normal;color:#5A6664;white-space:nowrap}"
     },
     {
       "name": "Inspector Status Capsule",
@@ -882,7 +897,6 @@
       "Do keep the backdrop achromatic. Let the glass reveal the system material through neutral light and shade only.",
       "Do reserve eucalyptus teal for focus, selection, active state, primary action, and drop confirmation.",
       "Do keep screenshots on a crisp content layer, aspect-fit and uncropped, with filenames and metadata outside the well.",
-      "Do keep thumbnail hover feedback to the outline stroke; prints stay fixed in size and shadow, and the selection ring and badge appear immediately.",
       "Do decode grid and inspector thumbnails at 512 px through the shared in-memory cache, coalescing repeated in-flight requests; never write thumbnail files.",
       "Do use native .glassEffect, .glass, .glassProminent, and GlassEffectContainer on macOS 26; preserve the material/opaque fallback for older systems and Reduce Transparency.",
       "Do keep text contrast at 4.5:1 or better in both appearances, use 2 pt keyboard focus rings, and respect Reduce Motion. On thumbnails, show the focus ring only when the tile is focused and unselected.",
@@ -906,7 +920,6 @@
       "Don't make drag the only route to organise, or let search scope become ambiguous — the header names the searched album.",
       "Don't wrap the thumbnail drag source in a SwiftUI Button; since macOS 15, .draggable attached to a Button silently fails to start the drag.",
       "Don't stack the 2 pt keyboard focus ring over the 2.4 pt selection ring, or let a pointer click leave a focus ring behind on the tile.",
-      "Don't scale, lift, or change the thumbnail shadow on hover, or animate the inspector open/close; those states switch immediately.",
       "Don't leave the inspector open with stale content after selection is cleared; the no-selection inspector is only reachable by opening the inspector manually.",
       "Don't hide or replace the native titlebar traffic lights, overlay ShotShelf-drawn window controls on the sidebar, or add window-control colour, glyph, tint, or shadow tokens; those controls are system-owned.",
       "Don't let a glass pane underlap the native titlebar band, or reuse macOS window-control colours as ShotShelf accents, status, category marks, or decoration.",

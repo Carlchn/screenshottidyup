@@ -177,6 +177,7 @@ private struct ShotTile: View {
 
     @State private var hovering = false
     @FocusState private var focused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isSelected: Bool {
         model.selectedIDs.contains(shot.id)
@@ -310,11 +311,14 @@ private struct ShotTile: View {
                 selectionBadge
             }
             .shadow(
-                color: Theme.cardShadow,
-                radius: 14,
+                color: hovering ? Theme.hoverShadow : Theme.cardShadow,
+                radius: hovering ? 24 : 14,
                 x: 0,
-                y: 8
+                y: hovering ? 14 : 8
             )
+            .scaleEffect(hovering && !reduceMotion ? 1.018 : 1)
+            .animation(.snappy(duration: 0.24), value: hovering)
+            .animation(.snappy(duration: 0.24), value: isSelected)
     }
 
     /// The thumbnail is deliberately not a `Button`. Since macOS 15, SwiftUI
