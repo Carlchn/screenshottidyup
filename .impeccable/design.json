@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T14:57:14+08:00",
+  "title": "Design System: 截图册 · ShotShelf — Silver Optical Desk",
+  "extensions": {
+    "colorMeta": {
+      "stage-top": {
+        "role": "neutral",
+        "displayName": "Silver Stage Top",
+        "canonical": "#F4F4F3",
+        "tonalRamp": [
+          "#282825",
+          "#42423D",
+          "#5D5D56",
+          "#77776F",
+          "#95958D",
+          "#B3B3AD",
+          "#D1D1CC",
+          "#EEEEEC"
+        ],
+        "dark": "#17191B"
+      },
+      "stage-mid": {
+        "role": "neutral",
+        "displayName": "Silver Stage Middle",
+        "canonical": "#ECEDEC",
+        "tonalRamp": [
+          "#252725",
+          "#3E413E",
+          "#575B57",
+          "#707570",
+          "#8F948F",
+          "#AEB2AE",
+          "#CDD0CD",
+          "#EDEEED"
+        ],
+        "dark": "#101214"
+      },
+      "stage-bottom": {
+        "role": "neutral",
+        "displayName": "Silver Stage Bottom",
+        "canonical": "#E4E5E5",
+        "tonalRamp": [
+          "#262727",
+          "#3F4141",
+          "#585B5B",
+          "#717575",
+          "#909393",
+          "#AFB1B1",
+          "#CECFCF",
+          "#EDEDED"
+        ],
+        "dark": "#090A0B"
+      },
+      "ambient-light": {
+        "role": "neutral",
+        "displayName": "Ambient Light",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#919191",
+          "#B0B0B0",
+          "#CFCFCF",
+          "#EDEDED"
+        ],
+        "dark": "#B8BEC4"
+      },
+      "ambient-dark": {
+        "role": "neutral",
+        "displayName": "Ambient Shade",
+        "canonical": "#B9BCBE",
+        "tonalRamp": [
+          "#252728",
+          "#3D4042",
+          "#565A5C",
+          "#6F7376",
+          "#8E9295",
+          "#ADB0B3",
+          "#CDCFD0",
+          "#ECEDEE"
+        ],
+        "dark": "#000000"
+      },
+      "glass-fallback": {
+        "role": "neutral",
+        "displayName": "Fallback Glass",
+        "canonical": "#F4F5F5",
+        "tonalRamp": [
+          "#242828",
+          "#3D4343",
+          "#555D5D",
+          "#6E7777",
+          "#8D9696",
+          "#ACB3B3",
+          "#CCD1D1",
+          "#ECEEEE"
+        ],
+        "dark": "#222527"
+      },
+      "glass-opaque": {
+        "role": "neutral",
+        "displayName": "Opaque Glass",
+        "canonical": "#F1F2F2",
+        "tonalRamp": [
+          "#252828",
+          "#3D4242",
+          "#565C5C",
+          "#6F7676",
+          "#8E9595",
+          "#ADB3B3",
+          "#CDD0D0",
+          "#ECEEEE"
+        ],
+        "dark": "#1B1E20"
+      },
+      "slide-backdrop": {
+        "role": "neutral",
+        "displayName": "Slide Backdrop",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#919191",
+          "#B0B0B0",
+          "#CFCFCF",
+          "#EDEDED"
+        ],
+        "dark": "#2A2D2F"
+      },
+      "preview-backdrop": {
+        "role": "neutral",
+        "displayName": "Preview Backdrop",
+        "canonical": "#161A1A",
+        "tonalRamp": [
+          "#232929",
+          "#3B4545",
+          "#536060",
+          "#6B7B7B",
+          "#8A9999",
+          "#AAB6B6",
+          "#CBD3D3",
+          "#ECEFEF"
+        ],
+        "dark": "#050606"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Archive Ink",
+        "canonical": "#171B1B",
+        "tonalRamp": [
+          "#232929",
+          "#3B4545",
+          "#536060",
+          "#6B7B7B",
+          "#8A9999",
+          "#AAB6B6",
+          "#CBD2D2",
+          "#ECEFEF"
+        ],
+        "dark": "#F4F5F5"
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Archive Ink Secondary",
+        "canonical": "#465150",
+        "tonalRamp": [
+          "#232929",
+          "#3B4443",
+          "#535F5E",
+          "#6C7A79",
+          "#8B9897",
+          "#ABB5B4",
+          "#CBD2D1",
+          "#ECEEEE"
+        ],
+        "dark": "#B6BFBD"
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Archive Ink Tertiary",
+        "canonical": "#5A6664",
+        "tonalRamp": [
+          "#242928",
+          "#3C4442",
+          "#545E5D",
+          "#6D7977",
+          "#8B9795",
+          "#ABB5B3",
+          "#CCD2D1",
+          "#ECEEEE"
+        ],
+        "dark": "#909C99"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(22, 26, 26, 0.10)",
+        "tonalRamp": [
+          "#232929",
+          "#3B4545",
+          "#536060",
+          "#6B7B7B",
+          "#8A9999",
+          "#AAB6B6",
+          "#CBD3D3",
+          "#ECEFEF"
+        ],
+        "dark": "rgba(255, 255, 255, 0.16)"
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(22, 26, 26, 0.20)",
+        "tonalRamp": [
+          "#232929",
+          "#3B4545",
+          "#536060",
+          "#6B7B7B",
+          "#8A9999",
+          "#AAB6B6",
+          "#CBD3D3",
+          "#ECEFEF"
+        ],
+        "dark": "rgba(255, 255, 255, 0.28)"
+      },
+      "inset-fill": {
+        "role": "neutral",
+        "displayName": "Inset Fill",
+        "canonical": "rgba(22, 26, 26, 0.05)",
+        "tonalRamp": [
+          "#232929",
+          "#3B4545",
+          "#536060",
+          "#6B7B7B",
+          "#8A9999",
+          "#AAB6B6",
+          "#CBD3D3",
+          "#ECEFEF"
+        ],
+        "dark": "rgba(255, 255, 255, 0.07)"
+      },
+      "inset-strong": {
+        "role": "neutral",
+        "displayName": "Strong Inset Fill",
+        "canonical": "rgba(22, 26, 26, 0.085)",
+        "tonalRamp": [
+          "#232929",
+          "#3B4545",
+          "#536060",
+          "#6B7B7B",
+          "#8A9999",
+          "#AAB6B6",
+          "#CBD3D3",
+          "#ECEFEF"
+        ],
+        "dark": "rgba(255, 255, 255, 0.115)"
+      },
+      "selection-fill": {
+        "role": "neutral",
+        "displayName": "Selection Fill",
+        "canonical": "rgba(255, 255, 255, 0.52)",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#919191",
+          "#B0B0B0",
+          "#CFCFCF",
+          "#EDEDED"
+        ],
+        "dark": "rgba(255, 255, 255, 0.13)"
+      },
+      "selection-stroke": {
+        "role": "neutral",
+        "displayName": "Selection Stroke",
+        "canonical": "rgba(255, 255, 255, 0.86)",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#919191",
+          "#B0B0B0",
+          "#CFCFCF",
+          "#EDEDED"
+        ],
+        "dark": "rgba(255, 255, 255, 0.24)"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Eucalyptus Teal",
+        "canonical": "#1E766C",
+        "tonalRamp": [
+          "#103D38",
+          "#1B645C",
+          "#29897E",
+          "#39AC9F",
+          "#59C9BD",
+          "#85DBD2",
+          "#B2EBE5",
+          "#E3F8F5"
+        ],
+        "dark": "#8FE3D8"
+      },
+      "accent-fill": {
+        "role": "primary",
+        "displayName": "Eucalyptus Fill",
+        "canonical": "#1E766C",
+        "tonalRamp": [
+          "#103D38",
+          "#1B645C",
+          "#29897E",
+          "#39AC9F",
+          "#59C9BD",
+          "#85DBD2",
+          "#B2EBE5",
+          "#E3F8F5"
+        ]
+      },
+      "accent-fill-hover": {
+        "role": "primary",
+        "displayName": "Eucalyptus Pressed",
+        "canonical": "#186A61",
+        "tonalRamp": [
+          "#0E3E39",
+          "#19665E",
+          "#268C81",
+          "#36B0A3",
+          "#56CDC0",
+          "#82DED4",
+          "#B0EDE6",
+          "#E2F8F6"
+        ]
+      },
+      "accent-text": {
+        "role": "primary",
+        "displayName": "Eucalyptus Ink",
+        "canonical": "#186A61",
+        "tonalRamp": [
+          "#0E3E39",
+          "#19665E",
+          "#268C81",
+          "#36B0A3",
+          "#56CDC0",
+          "#82DED4",
+          "#B0EDE6",
+          "#E2F8F6"
+        ],
+        "dark": "#8FE3D8"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Mist",
+        "canonical": "#D9ECE8",
+        "tonalRamp": [
+          "#19332E",
+          "#2B544C",
+          "#3E7469",
+          "#529385",
+          "#72B1A3",
+          "#98C8BE",
+          "#BFDFD8",
+          "#E7F3F1"
+        ],
+        "dark": "#1C3733"
+      },
+      "accent-glow": {
+        "role": "primary",
+        "displayName": "Eucalyptus Rim",
+        "canonical": "#72BEB3",
+        "tonalRamp": [
+          "#183430",
+          "#295650",
+          "#3C776E",
+          "#4F978C",
+          "#6FB4AA",
+          "#95CBC3",
+          "#BDE0DB",
+          "#E7F4F2"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#919191",
+          "#B0B0B0",
+          "#CFCFCF",
+          "#EDEDED"
+        ]
+      },
+      "focus-ring": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "#1E766C",
+        "tonalRamp": [
+          "#103D38",
+          "#1B645C",
+          "#29897E",
+          "#39AC9F",
+          "#59C9BD",
+          "#85DBD2",
+          "#B2EBE5",
+          "#E3F8F5"
+        ],
+        "dark": "#9DE6DD"
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Warning Ink",
+        "canonical": "#805610",
+        "tonalRamp": [
+          "#442E08",
+          "#6F4C10",
+          "#98691B",
+          "#BE8627",
+          "#DAA448",
+          "#E9BE77",
+          "#F4D8A9",
+          "#FBF1DF"
+        ],
+        "dark": "#F3BD5F"
+      },
+      "warning-soft": {
+        "role": "secondary",
+        "displayName": "Warning Field",
+        "canonical": "#FAEBCB",
+        "tonalRamp": [
+          "#463207",
+          "#72520D",
+          "#9C7117",
+          "#C39023",
+          "#DFAD44",
+          "#ECC674",
+          "#F6DDA7",
+          "#FCF2DE"
+        ],
+        "dark": "#3A2D16"
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger Ink",
+        "canonical": "#A43D2D",
+        "tonalRamp": [
+          "#3C1610",
+          "#63261D",
+          "#87382B",
+          "#AA4A3B",
+          "#C76A5C",
+          "#DA9286",
+          "#EABBB3",
+          "#F7E6E3"
+        ],
+        "dark": "#FF8F7A"
+      },
+      "danger-soft": {
+        "role": "secondary",
+        "displayName": "Danger Field",
+        "canonical": "#FCE1DB",
+        "tonalRamp": [
+          "#471206",
+          "#731F0C",
+          "#9D2E15",
+          "#C53E21",
+          "#E15F42",
+          "#EE8972",
+          "#F7B5A6",
+          "#FCE4DE"
+        ],
+        "dark": "#44231F"
+      },
+      "brand-top": {
+        "role": "neutral",
+        "displayName": "Brand Silver Top",
+        "canonical": "#FAFAFA",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#919191",
+          "#B0B0B0",
+          "#CFCFCF",
+          "#EDEDED"
+        ],
+        "dark": "#3A3E40"
+      },
+      "brand-bottom": {
+        "role": "neutral",
+        "displayName": "Brand Silver Bottom",
+        "canonical": "#C9CDCF",
+        "tonalRamp": [
+          "#242728",
+          "#3C4143",
+          "#555B5E",
+          "#6D7578",
+          "#8C9397",
+          "#ACB1B4",
+          "#CCCFD1",
+          "#ECEEEE"
+        ],
+        "dark": "#191B1D"
+      },
+      "brand-glyph": {
+        "role": "neutral",
+        "displayName": "Brand Glyph",
+        "canonical": "#1A1E1F",
+        "tonalRamp": [
+          "#23282A",
+          "#3A4345",
+          "#525D60",
+          "#6A787B",
+          "#89969A",
+          "#AAB4B6",
+          "#CAD1D3",
+          "#ECEEEF"
+        ],
+        "dark": "#F1F3F3"
+      },
+      "category-work": {
+        "role": "secondary",
+        "displayName": "Work Index",
+        "canonical": "#3D6F9E",
+        "tonalRamp": [
+          "#152737",
+          "#25415B",
+          "#365A7D",
+          "#48749E",
+          "#6893BB",
+          "#90B1D0",
+          "#B9CFE4",
+          "#E5EDF5"
+        ]
+      },
+      "category-chat": {
+        "role": "secondary",
+        "displayName": "Chat Index",
+        "canonical": "#3C8B79",
+        "tonalRamp": [
+          "#17352F",
+          "#28584D",
+          "#39796B",
+          "#4C9988",
+          "#6CB7A6",
+          "#93CDC0",
+          "#BBE2D9",
+          "#E6F4F1"
+        ]
+      },
+      "category-web": {
+        "role": "secondary",
+        "displayName": "Web Index",
+        "canonical": "#A8792B",
+        "tonalRamp": [
+          "#3D2C10",
+          "#64491C",
+          "#89652A",
+          "#AC8139",
+          "#C99F5A",
+          "#DBBB85",
+          "#EBD6B2",
+          "#F8F0E3"
+        ]
+      },
+      "category-design": {
+        "role": "secondary",
+        "displayName": "Design Index",
+        "canonical": "#A85C82",
+        "tonalRamp": [
+          "#321B26",
+          "#522D40",
+          "#724159",
+          "#905573",
+          "#AE7591",
+          "#C69AB0",
+          "#DDC0CF",
+          "#F3E8ED"
+        ]
+      },
+      "category-code": {
+        "role": "secondary",
+        "displayName": "Code Index",
+        "canonical": "#6D62A3",
+        "tonalRamp": [
+          "#201C30",
+          "#353050",
+          "#4B446E",
+          "#62598C",
+          "#8179AA",
+          "#A39DC3",
+          "#C6C2DB",
+          "#EAE8F2"
+        ]
+      },
+      "category-life": {
+        "role": "secondary",
+        "displayName": "Life Index",
+        "canonical": "#B2634D",
+        "tonalRamp": [
+          "#351E17",
+          "#583228",
+          "#794739",
+          "#995D4C",
+          "#B77C6C",
+          "#CDA093",
+          "#E2C4BC",
+          "#F4E9E6"
+        ]
+      },
+      "category-other": {
+        "role": "secondary",
+        "displayName": "Other Index",
+        "canonical": "#6B7680",
+        "tonalRamp": [
+          "#23262A",
+          "#3A4045",
+          "#525A60",
+          "#6A737B",
+          "#89929A",
+          "#A9B0B6",
+          "#CACFD3",
+          "#ECEDEF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Album Title",
+        "purpose": "The album title in the stage header; one per view."
+      },
+      "headline": {
+        "displayName": "Inspector & Empty Titles",
+        "purpose": "Inspector titles, multi-selection titles and empty/issue titles."
+      },
+      "title": {
+        "displayName": "Brand Title",
+        "purpose": "Product name in the sidebar; filenames use 16 pt semibold in the inspector."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, sidebar rows, messages and reasoning."
+      },
+      "label": {
+        "displayName": "Control Label",
+        "purpose": "Buttons, capsule controls, sort text and section labels."
+      },
+      "caption": {
+        "displayName": "Caption & Metadata",
+        "purpose": "Tile filenames, links, dates, counts and helper copy."
+      },
+      "small": {
+        "displayName": "Small & Metadata",
+        "purpose": "Dates, category names, helper copy and OCR excerpts."
+      },
+      "label-small": {
+        "displayName": "Small Label",
+        "purpose": "Text links, inspector status capsules and header counts."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Sidebar rows; selected or drop-targeted rows rise to semibold."
+      },
+      "navigation-active": {
+        "displayName": "Active Navigation",
+        "purpose": "Selected or drop-targeted sidebar rows."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-pane",
+        "value": "0 14px 24px rgba(26,28,28,0.16) + native Liquid Glass",
+        "purpose": "Sidebar and inspector over the neutral field; native glass supplies the structural elevation."
+      },
+      {
+        "name": "glass-controls",
+        "value": "native Liquid Glass elevation",
+        "purpose": "Search, sort, and circular controls; fallback uses a soft neutral shadow."
+      },
+      {
+        "name": "print-rest",
+        "value": "0 8px 14px rgba(26,28,28,0.22)",
+        "purpose": "Neutral thumbnail prints at rest."
+      },
+      {
+        "name": "print-hover",
+        "value": "0 14px 24px rgba(26,28,28,0.28)",
+        "purpose": "Thumbnail prints on hover with a 1.8% scale unless Reduce Motion is on."
+      },
+      {
+        "name": "native-overlays",
+        "value": "macOS system elevation",
+        "purpose": "Popovers, sheets, menus and alerts."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press-feedback",
+        "value": "120ms ease-out, scale 0.94–0.985",
+        "purpose": "Immediate press evidence without changing layout bounds."
+      },
+      {
+        "name": "state-fast",
+        "value": "220ms snappy",
+        "purpose": "Sidebar selection and drop-target bloom, numeric count transitions and check marks."
+      },
+      {
+        "name": "print-hover",
+        "value": "240ms snappy",
+        "purpose": "Thumbnail lift and shadow response."
+      },
+      {
+        "name": "inspector-toggle",
+        "value": "320ms smooth, trailing scale 0.96 + fade + 18 pt offset",
+        "purpose": "The inspector glides in; removed for Reduce Motion."
+      },
+      {
+        "name": "toast",
+        "value": "280ms snappy + 2.6 s dwell",
+        "purpose": "Floating confirmation at the bottom of the window; removed for Reduce Motion."
+      },
+      {
+        "name": "skeleton-pulse",
+        "value": "1.15s ease-in-out repeat autoreverse",
+        "purpose": "Initial loading only; removed for Reduce Motion."
+      },
+      {
+        "name": "ocr-reveal",
+        "value": "180ms ease-out",
+        "purpose": "Expand or collapse OCR text inside the inspector."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "min-window",
+        "value": "1120 × 720 pt",
+        "purpose": "Smallest supported window; rail + stage + inspector still resolves to two thumbnail columns."
+      },
+      {
+        "name": "default-window",
+        "value": "1360 × 860 pt",
+        "purpose": "Default window; five thumbnail columns without inspector, four with inspector."
+      },
+      {
+        "name": "native-titlebar-clearance",
+        "value": "42 pt clear top band; 16 pt side and bottom outer inset; 56 pt top controls row below the band",
+        "purpose": "Reserves the native macOS titlebar band so the system traffic lights sit above the glass sidebar and panes; ShotShelf draws no window controls."
+      },
+      {
+        "name": "sidebar",
+        "value": "236 pt",
+        "purpose": "Floating glass rail aligned with the top of the panes; 20 pt brand top padding; the 42 pt native titlebar clearance lives at the root, not inside the rail."
+      },
+      {
+        "name": "inspector",
+        "value": "312 pt",
+        "purpose": "On-demand floating glass inspection pane."
+      },
+      {
+        "name": "controls-row",
+        "value": "56 pt high; 320 × 44 pt search capsule; 42 pt circular controls",
+        "purpose": "Spatial top controls floating directly over the field, below the clear 42 pt native titlebar band."
+      },
+      {
+        "name": "thumbnail-grid",
+        "value": "repeat(auto-fit, minmax(158pt, 220pt)), 18pt gaps, 22pt row spacing",
+        "purpose": "Adaptive neutral contact field."
+      },
+      {
+        "name": "outer-frame",
+        "value": "16 pt side and bottom inset; 42 pt native titlebar clearance at the top; 14 pt pane gap; 28 pt stage padding",
+        "purpose": "Panes start 42 pt from the top beneath the system titlebar; native traffic lights stay in the system band."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Glass Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Light-mode HTML/CSS approximation, not native truth. Prominent action; native .glassProminent with eucalyptus tint on macOS 26, toned capsule fallback below.",
+      "html": "<button class=\"ds-btn-primary\">立即检查</button>",
+      "css": ".ds-btn-primary{height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.36);border-radius:999px;background:#1E766C;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif;font-size:13px;font-weight:500;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.34);transition:background 120ms ease-out,transform 120ms ease-out}.ds-btn-primary:hover{background:#186A61}.ds-btn-primary:active{background:#186A61;transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #1E766C;outline-offset:2px}.ds-btn-primary:disabled{opacity:.42;cursor:default}"
+    },
+    {
+      "name": "Secondary Glass Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Light-mode HTML/CSS approximation, not native truth. Neutral secondary action; native glass capsule or an inset capsule with hairline for older systems and inspector insets.",
+      "html": "<button class=\"ds-btn-secondary\">取消</button>",
+      "css": ".ds-btn-secondary{height:38px;padding:0 16px;border:1px solid rgba(22,26,26,.20);border-radius:999px;background:rgba(22,26,26,.05);color:#171B1B;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background 120ms ease-out,transform 120ms ease-out}.ds-btn-secondary:hover{background:rgba(255,255,255,.52)}.ds-btn-secondary:active{transform:scale(.97)}.ds-btn-secondary:focus-visible{outline:2px solid #1E766C;outline-offset:2px}"
+    },
+    {
+      "name": "Link Text Button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Light-mode HTML/CSS approximation, not native truth. Quiet accent text action for Copy, Expand, and tertiary recovery paths; no system link blue.",
+      "html": "<button class=\"ds-link\">把这个文件夹里的全部图片也列出来</button>",
+      "css": ".ds-link{min-height:28px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#186A61;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif;font-size:11.5px;font-weight:500;cursor:pointer}.ds-link:hover{text-decoration:underline;text-underline-offset:2px}.ds-link:active{transform:scale(.97)}.ds-link:focus-visible{outline:2px solid #1E766C;outline-offset:1px}"
+    },
+    {
+      "name": "Glass Search Capsule",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Light-mode HTML/CSS approximation, not native truth. Floating 320 × 44 pt search field with a neutral glass capsule, leading magnifier, and soft teal focus stroke.",
+      "html": "<label class=\"ds-search\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.4\" fill=\"none\" stroke=\"#465150\" stroke-width=\"1.5\"/><path d=\"M10.4 10.4 14 14\" stroke=\"#465150\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><input aria-label=\"搜索截图\" placeholder=\"搜索文件名或画面文字\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:9px;box-sizing:border-box;width:320px;height:44px;padding:0 15px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(255,255,255,.52);backdrop-filter:blur(24px);box-shadow:0 2px 10px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7);transition:box-shadow 160ms ease-out}.ds-search:hover{background:rgba(255,255,255,.62)}.ds-search:focus-within{box-shadow:0 0 0 1.5px #72BEB3,0 2px 10px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7)}.ds-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#171B1B;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif;font-size:13px}.ds-search input::placeholder{color:#465150;opacity:1}"
+    },
+    {
+      "name": "Neutral Glass Sidebar",
+      "kind": "nav",
+      "refersTo": "sidebar-item-active",
+      "description": "Light-mode HTML/CSS approximation, not native truth. A floating neutral glass rail with white translucent capsule selection, category index dots, and inset count chips. The rail begins level with the top of the panes; the native titlebar clearance is applied once at the root, and no window controls live inside the rail.",
+      "html": "<div class=\"ds-rail\"><button class=\"ds-nav\"><span class=\"ds-icon\">▦</span><span>全部截图</span><span class=\"ds-count\">11</span></button><button class=\"ds-nav ds-active\" aria-current=\"page\"><span class=\"ds-dot\"></span><span>聊天沟通</span><span class=\"ds-count\">2</span></button><button class=\"ds-nav\"><span class=\"ds-dot ds-dot-work\"></span><span>工作资料</span><span class=\"ds-count\">2</span></button></div>",
+      "css": ".ds-rail{box-sizing:border-box;width:236px;padding:10px 12px;border:1px solid rgba(255,255,255,.74);border-radius:30px;background:rgba(244,245,245,.58);backdrop-filter:blur(28px);box-shadow:0 14px 24px rgba(26,28,28,.16),inset 0 1px 0 rgba(255,255,255,.8);display:flex;flex-direction:column;gap:3px;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif;font-size:13.5px;font-weight:500}.ds-nav{display:flex;align-items:center;gap:8px;height:38px;padding:0 11px;border:0;border-radius:14px;background:transparent;color:#171B1B;text-align:left;cursor:pointer}.ds-nav:hover{background:rgba(22,26,26,.05)}.ds-nav:focus-visible{outline:2px solid #1E766C;outline-offset:2px}.ds-icon{width:20px;text-align:center;color:#465150}.ds-dot{width:8.5px;height:8.5px;margin:0 5.75px;border-radius:50%;background:#3C8B79;box-shadow:0 0 0 1px rgba(255,255,255,.42)}.ds-dot-work{background:#3D6F9E}.ds-count{margin-left:auto;padding:3px 8px;border-radius:999px;background:rgba(22,26,26,.05);color:#465150;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}.ds-active{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.86);font-weight:600;box-shadow:0 3px 7px rgba(0,0,0,.08)}"
+    },
+    {
+      "name": "Neutral Thumbnail Print",
+      "kind": "card",
+      "refersTo": "thumbnail-tile",
+      "description": "Light-mode HTML/CSS approximation, not native truth. An uncropped screenshot on a neutral translucent 4:3 slide with a hairline, white sheen, teal selection ring and neutral shadow. The category appears only in the caption dot. The tile is a focusable non-Button surface so SwiftUI's .draggable can start; dragging it to another app exports a read-only system copy and the original stays untouched.",
+      "html": "<figure class=\"ds-tile\"><div class=\"ds-tile-well\"><div class=\"ds-tile-preview\"></div></div><figcaption><strong>截屏2026-11-02.png</strong><span><i class=\"ds-dot\"></i>聊天沟通 <em>12月27日 12:56</em></span></figcaption></figure>",
+      "css": ".ds-tile{width:190px;margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif}.ds-tile-well{box-sizing:border-box;aspect-ratio:4/3;padding:5px;border:1px solid rgba(22,26,26,.10);border-radius:17px;background:rgba(255,255,255,.56);background-image:linear-gradient(135deg,rgba(255,255,255,.42),transparent);box-shadow:0 8px 14px rgba(26,28,28,.22)}.ds-tile:hover .ds-tile-well{box-shadow:0 14px 24px rgba(26,28,28,.28);transform:translateY(-2px) scale(1.018)}.ds-tile-preview{width:100%;height:100%;border-radius:12px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 1px rgba(22,26,26,.06)}.ds-tile figcaption{padding-top:9px}.ds-tile strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#171B1B;font-size:12.5px;font-weight:500;line-height:1.3}.ds-tile span{display:flex;align-items:center;gap:6px;margin-top:4px;color:#465150;font-size:11.5px;line-height:1.3}.ds-dot{display:inline-block;width:6.5px;height:6.5px;border-radius:50%;background:#3C8B79}.ds-tile em{margin-left:auto;font-style:normal;color:#5A6664;white-space:nowrap}"
+    },
+    {
+      "name": "Inspector Status Capsule",
+      "kind": "chip",
+      "refersTo": "inspector-chip",
+      "description": "Light-mode HTML/CSS approximation, not native truth. Category, muted dot and confidence/status inside the neutral glass inspector.",
+      "html": "<div class=\"ds-chip\"><i class=\"ds-dot\"></i><span>聊天沟通</span><span class=\"ds-chip-status\">自动 · 83%</span></div>",
+      "css": ".ds-chip{display:flex;align-items:center;gap:7px;box-sizing:border-box;width:272px;height:30px;padding:0 11px;border:1px solid rgba(22,26,26,.10);border-radius:999px;background:rgba(22,26,26,.085);color:#171B1B;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif;font-size:11.5px;font-weight:500}.ds-dot{width:7.5px;height:7.5px;border-radius:50%;background:#3C8B79;flex:none}.ds-chip-status{margin-left:auto;color:#465150;font-weight:400}"
+    },
+    {
+      "name": "Sort Popover Row",
+      "kind": "custom",
+      "refersTo": "button-link",
+      "description": "Light-mode HTML/CSS approximation, not native truth. Quiet popover row inside the sort/organise controls; selected state is a checkmark, hover is a soft mist wash.",
+      "html": "<div class=\"ds-pop\" role=\"menu\"><button class=\"ds-pop-row\" role=\"menuitem\"><span>最新优先</span><span class=\"ds-check\">✓</span></button><button class=\"ds-pop-row\" role=\"menuitem\"><span>最早优先</span></button></div>",
+      "css": ".ds-pop{box-sizing:border-box;width:220px;padding:10px;border:1px solid rgba(22,26,26,.14);border-radius:18px;background:rgba(241,242,242,.96);box-shadow:0 10px 28px rgba(0,0,0,.16);font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"PingFang SC\",sans-serif}.ds-pop-row{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;height:33px;padding:0 9px;border:0;border-radius:10px;background:transparent;color:#171B1B;font-size:13px;cursor:pointer;text-align:left}.ds-pop-row:hover,.ds-pop-row:focus-visible{background:#D9ECE8;outline:0}.ds-check{color:#186A61;font-weight:600}"
+    }
+  ],
+  "narrative": {
+    "northStar": "银雾光学台 · Silver Optical Desk",
+    "overview": "截图册 is a native macOS screenshot library built as a calm, neutral room. A silver field carries no hue of its own; the album pane, controls, and inspector are Liquid Glass instruments floating above it; the screenshots are the dominant saturated colour in the room. The interface should feel almost achromatic at a glance, then reveal precise optical edges, capsule controls, and depth as you approach it.\n\nThe user first asked for Liquid Glass and spatial composition, then refined the brief: keep Liquid Glass, make it more minimal, and remove blue-purple gradients. This system therefore contains no tinted backdrop, no blue-purple gradient brand mark, and no category-coloured tile background. Colour is reduced to seven small category index dots and one muted eucalyptus-teal accent reserved for actions and state markers. A macOS 26 traffic-light reference briefly pinned custom window-control semantics, but the user ultimately chose the fully native solution: those controls are system-owned and the custom implementation was removed. Neither decision replaced Liquid Glass or reopened the palette.\n\nMacOS 26 and later get native `.glassEffect`, `.glass`/`.glassProminent` controls, and `GlassEffectContainer`. Older systems and Reduce Transparency use an ultra-thin material or opaque neutral fallback with the same layout and contrast. The content layer is never glass: screenshots stay crisp and readable above the material. Native macOS traffic lights remain in the system titlebar; ShotShelf draws no window controls and instead reserves a clear 42 pt top band (`Layout.nativeTitlebarClearance`) so the sidebar and content never underlap them. Their active, hover, and unfocused appearance is macOS behavior — the system Liquid Glass look on macOS 26+, that OS's native look on older systems. Dragging a screenshot out of the app is a supported read-only export: the receiving app gets a system copy, and the original stays in place.",
+    "keyCharacteristics": [
+      "Neutral silver field, graphite in dark appearance; no hue in the backdrop.",
+      "Native Liquid Glass for the floating navigation, app controls, and inspector; native macOS window controls keep the system's own look.",
+      "Capsule chrome, circular icon buttons, and concentric pane and tile radii.",
+      "A clear 42 pt top band reserves the native titlebar so the system traffic lights sit above the panes; no ShotShelf-drawn window controls exist.",
+      "Screenshots sit intact on a neutral translucent 4:3 stage; their own pixels supply the colour.",
+      "One eucalyptus-teal accent, muted category dots, and muted warning/danger status inks; macOS window-control colours are system-owned and outside the product palette.",
+      "Hairline structure, soft neutral shadows, and restrained 120–280 ms state motion."
+    ],
+    "rules": [
+      {
+        "name": "The Silver Field Rule",
+        "body": "The backdrop contains no hue. Light and shade only. A proposal that adds a blue, violet, pink, or rainbow gradient to the ambient field has left this world. Native system window controls live in the macOS titlebar and are outside this rule and this palette.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Teal marks action or state — focus, selection, active navigation, primary action, drop. It is never used to decorate a large tile, a panel, or the background.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "The platform sans carries every role. Monospaced digits measure things; they are not a costume.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Stage Rule",
+        "body": "Navigation belongs to the rail, the open field belongs to the screenshots, and detail belongs to the inspector. No pane borrows another's job, and nothing covers the stage with a giant glass card.",
+        "section": "layout"
+      },
+      {
+        "name": "The Clear Content Rule",
+        "body": "Glass is for instruments; content stays crisp. No thumbnail, OCR excerpt, filename, or metadata block is rendered through a glass blur. Selection uses a teal ring and check mark rather than a coloured glow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The System Copy Rule",
+        "body": "An external drag hands the receiving app a system copy; the source screenshot stays in place and is never writable through the drag. Inside the app, the drag carries ids for organisation only.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep the backdrop achromatic. Let the glass reveal the system material through neutral light and shade only.",
+      "Do reserve eucalyptus teal for focus, selection, active state, primary action, and drop confirmation.",
+      "Do keep screenshots on a crisp content layer, aspect-fit and uncropped, with filenames and metadata outside the well.",
+      "Do use native .glassEffect, .glass, .glassProminent, and GlassEffectContainer on macOS 26; preserve the material/opaque fallback for older systems and Reduce Transparency.",
+      "Do keep text contrast at 4.5:1 or better in both appearances, use 2 pt keyboard focus rings, and respect Reduce Motion.",
+      "Do keep every organisation action available without drag — context menu, inspector popover, and keyboard-accessible buttons.",
+      "Do keep the local-first promise visible in the rail and inspector.",
+      "Do treat dragging a tile to Finder or another app as the supported read-only export: the receiver gets a system copy through FileRepresentation with shouldAllowToOpenInPlace: false and allowAccessingOriginalFile: false, while the original stays where it is.",
+      "Do keep the thumbnail's drag source a focusable non-Button surface; preserve single-click select, double-click open, ⌘/⇧ extend selection, Return/Space keyboard activation, and VoiceOver .isButton plus its default and named actions.",
+      "Do keep .draggable on the tile surface and .dragContainer(for:) / .dragContainerSelection on the ScrollView for macOS 26+, with .draggable(ShotDragItem) as the older-system fallback.",
+      "Do leave the native macOS traffic lights in the system titlebar and reserve the clear 42 pt top band (Layout.nativeTitlebarClearance) so the sidebar and content panes never underlap them.",
+      "Do treat the window controls' active, hover, and unfocused appearance as macOS behavior; on macOS 26+ they get the system Liquid Glass look and on older systems that OS's native look, with ShotShelf drawing nothing."
+    ],
+    "donts": [
+      "Don't add blue, violet, pink, or rainbow gradients to the field, brand mark, tiles, illustrations, or inspector.",
+      "Don't tint thumbnail wells or large panels with category colour; category is a tiny index mark only.",
+      "Don't apply a glass blur to screenshots, captions, OCR text boxes, or tables of metadata.",
+      "Don't use glass on glass for large regions: sidebar and inspector are the panes; their internal insets are tonal, and native small controls are the only nested glass.",
+      "Don't use system link blue for custom text actions; use LinkTextButton.",
+      "Don't crop screenshots, use emoji as icons, add hard offset shadows or gradient text, add left accent stripes, or introduce coloured glows beyond the documented eucalyptus state glow and the subtle category-dot halo.",
+      "Don't make drag the only route to organise, or let search scope become ambiguous — the header names the searched album.",
+      "Don't wrap the thumbnail drag source in a SwiftUI Button; since macOS 15, .draggable attached to a Button silently fails to start the drag.",
+      "Don't hide or replace the native titlebar traffic lights, overlay ShotShelf-drawn window controls on the sidebar, or add window-control colour, glyph, tint, or shadow tokens; those controls are system-owned.",
+      "Don't let a glass pane underlap the native titlebar band, or reuse macOS window-control colours as ShotShelf accents, status, category marks, or decoration.",
+      "Don't move, rename, edit, or upload an original screenshot, and don't expose it as a writable file; the only copy is the system copy handed to a receiving app by an external drag."
+    ]
+  }
+}

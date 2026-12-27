@@ -1,0 +1,17 @@
+.build/
+.DS_Store
+
+# QA runtime state and generated copies
+qa/state/
+qa/empty-state/
+qa/missing-state/
+qa/persist-state/
+qa/watch-source/
+qa/watch-state/
+qa/watch-review/
+qa/review/
+qa/截图册 QA.app/
+qa/fixtures/html/
+qa/fixtures/.chrome-profile/
+qa/fixtures/empty/
+qa/tools/
