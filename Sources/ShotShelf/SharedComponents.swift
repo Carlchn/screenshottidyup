@@ -71,7 +71,10 @@ struct IconButton: View {
 
 struct ShotThumbnailView: View {
     let shot: Shot
-    var maxPixel: CGFloat = 720
+    /// 512 px covers the largest grid tile at 2x and is still sharp in the
+    /// inspector preview. Both surfaces share this one cache entry, so
+    /// selecting a screenshot never decodes a second copy of the same image.
+    var maxPixel: CGFloat = 512
 
     private enum LoadState {
         case loading
@@ -79,7 +82,17 @@ struct ShotThumbnailView: View {
         case failed
     }
 
-    @State private var loadState: LoadState = .loading
+    @State private var loadState: LoadState
+
+    init(shot: Shot, maxPixel: CGFloat = 512) {
+        self.shot = shot
+        self.maxPixel = maxPixel
+        if let cached = ThumbnailStore.shared.cached(for: shot, maxPixel: maxPixel) {
+            _loadState = State(initialValue: .loaded(cached))
+        } else {
+            _loadState = State(initialValue: .loading)
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -103,6 +116,10 @@ struct ShotThumbnailView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task(id: shot.thumbnailCacheKey) {
+            if let cached = ThumbnailStore.shared.cached(for: shot, maxPixel: maxPixel) {
+                loadState = .loaded(cached)
+                return
+            }
             loadState = .loading
             if let image = await ThumbnailStore.shared.thumbnail(for: shot, maxPixel: maxPixel) {
                 guard !Task.isCancelled else { return }

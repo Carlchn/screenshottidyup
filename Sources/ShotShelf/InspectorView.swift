@@ -110,7 +110,7 @@ private struct SingleShotInspector: View {
                         endPoint: .bottomTrailing
                     )
                 )
-            ShotThumbnailView(shot: shot, maxPixel: 960)
+            ShotThumbnailView(shot: shot)
                 .padding(6)
                 .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
         }

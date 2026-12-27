@@ -112,7 +112,8 @@ final class LibraryModel {
         let store = LocalLibraryStore(directoryURL: directory)
         self.store = store
         self.dataDirectory = directory
-        self.analyzer = ImageAnalyzer(limit: 3)
+        // Six concurrent accurate Vision requests keep the first import moving.
+        self.analyzer = ImageAnalyzer(limit: 6)
 
         if let override = LibraryModel.launchArgument("--source-dir")
             ?? environment["SHOTSHELF_SOURCE_DIR"], !override.isEmpty {
@@ -209,10 +210,26 @@ final class LibraryModel {
             isScanning = false
             pruneSelection(closeWhenEmpty: true)
 
-            for shot in newShots {
-                guard shot.analysis == nil else { continue }
-                if failedFingerprints[shot.id] == shot.fingerprint { continue }
-                if inFlight[shot.id]?.fingerprint == shot.fingerprint { continue }
+            // Work through OCR in the order the user is looking at the
+            // library, not in raw directory order. On a first import the
+            // visible, newest screenshots get their categories first while the
+            // rest of the queue continues in the background.
+            let visibleRank = Dictionary(
+                uniqueKeysWithValues: visibleShots.enumerated().map { ($1.id, $0) }
+            )
+            let pending = newShots.filter { shot in
+                guard shot.analysis == nil else { return false }
+                if failedFingerprints[shot.id] == shot.fingerprint { return false }
+                if inFlight[shot.id]?.fingerprint == shot.fingerprint { return false }
+                return true
+            }
+            let orderedPending = pending.sorted { lhs, rhs in
+                let leftRank = visibleRank[lhs.id] ?? Int.max
+                let rightRank = visibleRank[rhs.id] ?? Int.max
+                if leftRank != rightRank { return leftRank < rightRank }
+                return lhs.modifiedAt > rhs.modifiedAt
+            }
+            for shot in orderedPending {
                 startAnalysis(for: shot)
             }
             inFlightCount = inFlight.count

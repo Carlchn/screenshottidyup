@@ -8,29 +8,57 @@ final class ThumbnailStore: @unchecked Sendable {
 
     private let cache = NSCache<NSString, NSImage>()
     private let lock = NSLock()
+    private var inFlight: [NSString: Task<NSImage?, Never>] = [:]
 
     private init() {
         cache.countLimit = 320
         cache.totalCostLimit = 180 * 1024 * 1024
     }
 
-    func cached(for shot: Shot, maxPixel: CGFloat = 720) -> NSImage? {
+    func cached(for shot: Shot, maxPixel: CGFloat = 512) -> NSImage? {
         cache.object(forKey: cacheKey(for: shot, maxPixel: maxPixel))
     }
 
-    func thumbnail(for shot: Shot, maxPixel: CGFloat = 720) async -> NSImage? {
+    func thumbnail(for shot: Shot, maxPixel: CGFloat = 512) async -> NSImage? {
         let key = cacheKey(for: shot, maxPixel: maxPixel)
         if let existing = cache.object(forKey: key) {
             return existing
         }
-        let url = shot.url
-        let pixelSize = Int(maxPixel)
-        let image = await Task.detached(priority: .userInitiated) {
-            ThumbnailStore.downsample(url: url, maxPixel: pixelSize)
-        }.value
-        guard let image, !Task.isCancelled else { return nil }
-        let cost = Int(max(image.size.width, 1) * max(image.size.height, 1) * 4)
-        cache.setObject(image, forKey: key, cost: cost)
+        return await loadTask(for: key, url: shot.url, maxPixel: Int(maxPixel)).value
+    }
+
+    /// Coalesces repeated requests for the same thumbnail. A re-rendered grid,
+    /// the inspector and a quick scroll can all ask for the same image; only
+    /// one ImageIO decode is performed and every caller awaits its result.
+    private func loadTask(
+        for key: NSString,
+        url: URL,
+        maxPixel: Int
+    ) -> Task<NSImage?, Never> {
+        lock.lock()
+        if let existing = inFlight[key] {
+            lock.unlock()
+            return existing
+        }
+        let task = Task.detached(priority: .userInitiated) { [weak self] in
+            guard let self else { return nil as NSImage? }
+            let image = ThumbnailStore.downsample(url: url, maxPixel: maxPixel)
+            return self.finishLoad(key: key, image: image)
+        }
+        inFlight[key] = task
+        lock.unlock()
+        return task
+    }
+
+    /// Synchronous so the lock is never held across an await.
+    private func finishLoad(key: NSString, image: NSImage?) -> NSImage? {
+        if let image {
+            let cost = Int(max(image.size.width, 1) * max(image.size.height, 1) * 4)
+            cache.setObject(image, forKey: key, cost: cost)
+        }
+        lock.lock()
+        inFlight.removeValue(forKey: key)
+        lock.unlock()
         return image
     }
 

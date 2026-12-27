@@ -269,21 +269,20 @@ The window is a spatial three-pane composition. The default window is **1360 × 
 - **Left rail:** 236 pt wide, full available height, 30 pt corners; it starts level with the top of the panes. Brand content has 20 pt top padding (18 pt side padding, 14 pt below). The 42 pt titlebar clearance lives once at the root, not inside the rail.
 - **Top controls:** a 56 pt tall row over the content column, below the native titlebar band, not inside a large glass bar. Search is a 320 × 44 pt capsule; sort is a native glass capsule (40 pt tall); inspector and settings are 42 pt circular glass controls. Empty space between them remains a window-drag surface.
 - **Stage:** the content column begins with 28 pt side padding. The header uses a 46 pt scope glyph, 30 pt title, count capsule, and subtitle. The adaptive grid is **158–220 pt** wide per tile with **18 pt** gaps and **22 pt** row spacing. At the default width it shows five columns without the inspector and four with it. At 1120 pt with the inspector open it resolves to two columns.
-- **Inspector:** 312 pt wide, full available height below the controls row, 30 pt corners. Content padding is 20 pt. It is removed from layout when closed and rejoins with a short trailing scale/fade.
+- **Inspector:** 312 pt wide, full available height below the controls row, 30 pt corners. Content padding is 20 pt. It is removed from layout when closed and inserted immediately when opened; there is no inspector width or glide animation.
 - **Sheets and Settings:** the album sheet is 460 pt wide with 26 pt content padding; its window measured 460 × 239 pt in QA. Settings is a 600 × 560 pt content area (588 pt native window height) with 20 pt gutters and 14 pt between glass sections.
 
 **The Single Stage Rule.** Navigation belongs to the rail, the open field belongs to the screenshots, and detail belongs to the inspector. No pane borrows another's job, and nothing covers the stage with a giant glass card.
 
 ## Elevation & Depth
 
-Depth is optical, not painted. The silver field is flat. Glass panes and controls get their depth from native Liquid Glass refraction, rim light, and a soft neutral shadow. Native macOS window controls keep the system's own elevation and glass behavior in the titlebar and are outside ShotShelf's shadow vocabulary. Screenshots sit on the stage as crisp prints with a neutral shadow that increases on hover; they never receive glass blur. Insets inside glass are tonal — a low-opacity ink or white wash plus a hairline — rather than extra nested glass panes.
+Depth is optical, not painted. The silver field is flat. Glass panes and controls get their depth from native Liquid Glass refraction, rim light, and a soft neutral shadow. Native macOS window controls keep the system's own elevation and glass behavior in the titlebar and are outside ShotShelf's shadow vocabulary. Screenshots sit on the stage as crisp prints with a static neutral shadow; hover changes only the outline stroke, never the shadow or scale, and they never receive glass blur. Insets inside glass are tonal — a low-opacity ink or white wash plus a hairline — rather than extra nested glass panes.
 
 ### Shadow Vocabulary
 - **Glass pane** (`0 14px 24px rgba(26, 28, 28, 0.16)`): the sidebar and inspector over the silver field; on macOS 26 the native glass elevation does the structural work and this shadow adds separation.
 - **Glass controls** (native): search, sort, and circular controls follow system Liquid Glass elevation. Below macOS 26, search keeps the neutral panel shadow and buttons fall back to the toned capsule fills.
 - **Native window controls** (system-owned, not a ShotShelf token): the macOS titlebar traffic lights keep the elevation and shadow of the running OS in active, hover, and unfocused states; ShotShelf draws and shadows nothing there.
-- **Print at rest** (`0 8px 14px rgba(26, 28, 28, 0.22)`): neutral thumbnail wells.
-- **Print hovered** (`0 14px 24px rgba(26, 28, 28, 0.28)`): same print lifted with a 1.8% scale, disabled for Reduce Motion.
+- **Thumbnail print** (`0 8px 14px rgba(26, 28, 28, 0.22)`): every neutral thumbnail well in every state (`Theme.cardShadow`, radius 14 pt, y 8 pt). Hover does not change the shadow, and there is no hover shadow token.
 - **Overlays** (native): popovers, sheets, and menus use macOS elevation; the custom popover content supplies an opaque neutral field for legibility.
 
 **The Clear Content Rule.** Glass is for instruments; content stays crisp. No thumbnail, OCR excerpt, filename, or metadata block is rendered through a glass blur. Selection uses a teal ring and check mark rather than a coloured glow.
@@ -327,7 +326,9 @@ The app icon is a silver rounded square (824 px inside a 1024 px canvas, 188 px 
 
 ### Thumbnail Contact Print
 - **Well:** neutral translucent 4:3 rectangle, 17 pt corners, 1 px hairline, subtle top-left sheen. The image is aspect-fit inside 5 pt padding and clipped to 12 pt corners; no crop, no glass blur, no category-tinted background.
-- **Selection:** 2.4 pt teal outline, 24 pt filled teal check badge with a white rim, and a soft neutral shadow. Hover lifts the print by 1.8% and raises its shadow; Reduce Motion removes scaling.
+- **Selection:** 2.4 pt teal outline, 24 pt filled teal check badge with a white rim, and a soft neutral shadow. The selection ring and badge switch immediately; the old snappy transition is inert.
+- **Hover:** hover feedback is only the outline stroke changing from hairline to hairline-strong. The print does not scale, lift, or change its shadow on hover.
+- **Thumbnail decode:** grid tiles and the inspector preview both request 512 px thumbnails and share one in-memory cache entry. Repeated in-flight requests for the same thumbnail coalesce into one ImageIO decode. The cache is in memory only; no thumbnail files are written.
 - **Selection behavior:** a plain click selects a tile and opens the inspector; clicking the sole selected tile again cancels the selection and closes the inspector. Holding ⌘ or ⇧ toggles the clicked tile in the selection. Plain-clicking another tile while several are selected collapses the selection to that tile. Any path that clears the selection closes the inspector; the no-selection inspector state remains reachable only by opening the inspector manually with nothing selected.
 - **Focus ring:** the 2 pt teal keyboard focus ring (corner radius `Layout.tileRadius + 4`, 3 pt outside the tile) is drawn only when the tile is focused and unselected. Selected tiles show only their 2.4 pt teal selection ring, so the two rings never stack. Pointer clicks clear the tile's own keyboard focus and leave no focus ring; Tab focus still shows the focus ring, and Space keeps focus on the tile.
 - **Caption:** one-line filename with middle truncation; second row has a 6.5 pt muted category dot, category name, and tertiary date. Caption text sits on the stage, not on glass.
@@ -348,7 +349,7 @@ The app icon is a silver rounded square (824 px inside a 1024 px canvas, 188 px 
 ### Empty and Issue States
 - **Empty:** a neutral radial pool, two rotated translucent pane shapes (one mist-washed), one larger pane with a neutral mini-preview and a small accent dot that follows the category in smart albums, plus a 40 pt badge. The badge is ink-filled for All/Search/Custom and category-outlined with a category glyph for smart albums. Copy stays on the silver field with no card wall.
 - **Recovery:** permission and folder issues use one 76 pt tinted circular glyph with a neutral glow, 22 pt title, 13 pt explanation, a 38 pt path capsule, and native glass actions.
-- **Loading:** neutral inset header bars and placeholder prints, gently pulsing unless Reduce Motion is on.
+- **Loading:** neutral inset header bars and placeholder prints, gently pulsing unless Reduce Motion is on. Analysis runs up to six Vision requests concurrently and prioritises shots in the current display order (visible-first).
 
 ### Sheet, Settings and Toast
 - **Album sheet:** native macOS sheet over a 460 pt neutral ambient content; 26 pt padding, 46 pt scope glyph, 44 pt input with 17 pt corners, inline counter/error, Glass Cancel and Prominent Create/Save buttons.
@@ -363,6 +364,8 @@ The app icon is a silver rounded square (824 px inside a 1024 px canvas, 188 px 
 - **Do** keep the backdrop achromatic. Let the glass reveal the system material through neutral light and shade only.
 - **Do** reserve eucalyptus teal for focus, selection, active state, primary action, and drop confirmation.
 - **Do** keep screenshots on a crisp content layer, aspect-fit and uncropped, with filenames and metadata outside the well.
+- **Do** keep thumbnail hover feedback to the outline stroke; prints stay fixed in size and shadow, and the selection ring and badge appear immediately.
+- **Do** decode grid and inspector thumbnails at 512 px through the shared in-memory cache, coalescing repeated in-flight requests; never write thumbnail files.
 - **Do** use native `.glassEffect`, `.glass`, `.glassProminent`, and `GlassEffectContainer` on macOS 26; preserve the material/opaque fallback for older systems and Reduce Transparency.
 - **Do** keep text contrast at 4.5:1 or better in both appearances, use 2 pt keyboard focus rings, and respect Reduce Motion. On thumbnails, show the focus ring only when the tile is focused and unselected.
 - **Do** keep every organisation action available without drag — context menu, inspector popover, and keyboard-accessible buttons.
@@ -385,6 +388,7 @@ The app icon is a silver rounded square (824 px inside a 1024 px canvas, 188 px 
 - **Don't** make drag the only route to organise, or let search scope become ambiguous — the header names the searched album.
 - **Don't** wrap the thumbnail drag source in a SwiftUI `Button`; since macOS 15, `.draggable` attached to a Button silently fails to start the drag.
 - **Don't** stack the 2 pt keyboard focus ring over the 2.4 pt selection ring, or let a pointer click leave a focus ring behind on the tile.
+- **Don't** scale, lift, or change the thumbnail shadow on hover, or animate the inspector open/close; those states switch immediately.
 - **Don't** leave the inspector open with stale content after selection is cleared; the no-selection inspector is only reachable by opening the inspector manually.
 - **Don't** hide or replace the native titlebar traffic lights, overlay ShotShelf-drawn window controls on the sidebar, or add window-control colour, glyph, tint, or shadow tokens; those controls are system-owned.
 - **Don't** let a glass pane underlap the native titlebar band, or reuse macOS window-control colours as ShotShelf accents, status, category marks, or decoration.

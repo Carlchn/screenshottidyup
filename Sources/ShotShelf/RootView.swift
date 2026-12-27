@@ -73,7 +73,6 @@ struct RootView: View {
             }
         }
         .animation(reduceMotion ? nil : .snappy(duration: 0.28), value: model.toast?.id)
-        .animation(reduceMotion ? nil : .smooth(duration: 0.32), value: model.inspectorPresented)
         .sheet(item: $model.albumPrompt) { prompt in
             AlbumEditorSheet(model: model, prompt: prompt)
         }
